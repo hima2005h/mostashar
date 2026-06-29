@@ -32,7 +32,11 @@ if(t==='انصراف'&&now-last<43200000){alert('لا يمكن تسجيل انص
 if(t==='حضور')localStorage.last=now;
 let d=new Date();
 let date=d.toLocaleDateString('en-GB');
-let time=d.toLocaleTimeString('en-GB',{hour12:false});
+let time = d.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true
+});
 let msg=`📋 *${t}*%0A👤 الاسم: ${n.value}%0A📄 الصفحة: ${p.value}%0A📅 التاريخ: ${date}%0A🕒 الوقت: ${time}`;
 location.href="https://wa.me/?text="+msg;
 }
