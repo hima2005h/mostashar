@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+body{margin:0;font-family:Cairo,sans-serif;background:linear-gradient(135deg,#0f766e,#155e75);display:flex;min-height:100vh;align-items:center;justify-content:center}
+.box{background:#ffffffd9;backdrop-filter:blur(8px);width:min(430px,92%);padding:28px;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,.25);animation:up .5s}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+h2{text-align:center;color:#0f766e}
+.field{margin:12px 0}
+label{display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-family:inherit;transition:.25s}
+input:focus,select:focus{outline:none;border-color:#0f766e;box-shadow:0 0 0 4px #0f766e22}
+.btns{display:flex;gap:10px;margin-top:10px}
+.btn{flex:1;padding:13px;border:none;border-radius:10px;color:#fff;font-weight:700;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn:active{transform:scale(.96)}
+.in{background:#16a34a}.out{background:#dc2626}
+</style></head><body><div class="box">
+<h2>تسجيل حضور مناديب مكتب مستشار المدينة</h2>
+<div class="field"><label><i class="fa-solid fa-user"></i>اسم المندوب</label><input id=n></div>
+<div class="field"><label><i class="fa-solid fa-globe"></i>الصفحة</label><select id=p><option>مستشار المدينة القديم</option><option>مستشار المدينة الجديد</option><option>قوافل الدمام</option><option>المتقين</option><option>المحمود</option><option>آية الله</option><option>الاتحاد</option></select></div>
+<div class=btns><button class="btn in" onclick="go('حضور',this)">حضور</button><button class="btn out" onclick="go('انصراف',this)">انصراف</button></div>
+</div><script>
+n.value=localStorage.n||'';p.value=localStorage.pg||p.value;
+function go(t,b){
+b.disabled=true;b.innerHTML='...';
+localStorage.n=n.value;localStorage.pg=p.value;
+let now=Date.now(),last=+localStorage.last||0;
+if(t==='حضور'&&now-last<3600000){alert('لا يمكن تسجيل حضور قبل مرور ساعة');b.disabled=false;b.innerHTML=t;return;}
+if(t==='انصراف'&&now-last<43200000){alert('لا يمكن تسجيل انصراف قبل 12 ساعة');b.disabled=false;b.innerHTML=t;return;}
+if(t==='حضور')localStorage.last=now;
+let d=new Date();
+let date=d.toLocaleDateString('en-GB');
+let time=d.toLocaleTimeString('en-GB',{hour12:false});
+let msg=`📋 *${t}*%0A👤 الاسم: ${n.value}%0A📄 الصفحة: ${p.value}%0A📅 التاريخ: ${date}%0A🕒 الوقت: ${time}`;
+location.href="https://wa.me/?text="+msg;
+}
+</script></body></html>
